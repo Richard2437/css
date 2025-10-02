@@ -1,0 +1,117 @@
+/* --- ESTILOS BASE Y PANTALLA (FIESTA DE COLORES) --- */
+
+body {
+    font-family: 'Arial', sans-serif;
+    position: relative;
+    min-height: 100vh;
+    margin: 0;
+    color: #fff;
+    overflow: hidden;
+    /* Animación rápida de cambio de fondo para la pantalla */
+    animation: cambio-fondo-fiesta 5s linear infinite alternate;
+}
+
+/* 1. Animación de Fondo (Cambios Rápidos) */
+@keyframes cambio-fondo-fiesta {
+    0% { background-color: #ff007f; } /* Rosa Intenso */
+    25% { background-color: #00ff7f; } /* Verde Lima */
+    50% { background-color: #007fff; } /* Azul Brillante */
+    75% { background-color: #ffcc00; } /* Amarillo Cálido */
+    100% { background-color: #ff007f; }
+}
+
+/* --- TÍTULO BRILLANTE MULTICOLOR --- */
+
+.fiesta-brillo {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3.5em;
+    font-weight: bold;
+    /* Aplicamos la animación de brillo junto con la de color */
+    animation: 
+        brillo-multicolor 2s infinite alternate, 
+        latido-pulso 0.5s infinite; /* Para un pequeño efecto de pulsación */
+    z-index: 10;
+}
+
+/* 2. Animación de Brillo Multicolor del Título */
+@keyframes brillo-multicolor {
+    0% {
+        color: #fff;
+        text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f; /* Rosa */
+    }
+    33% {
+        color: #fff;
+        text-shadow: 0 0 10px #00ff7f, 0 0 20px #00ff7f; /* Verde */
+    }
+    66% {
+        color: #fff;
+        text-shadow: 0 0 10px #007fff, 0 0 20px #007fff; /* Azul */
+    }
+    100% {
+        color: #fff;
+        text-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f; /* Vuelve a Rosa */
+    }
+}
+
+@keyframes latido-pulso {
+    0%, 100% { transform: scale(1) translateX(-50%); }
+    50% { transform: scale(1.02) translateX(-50%); }
+}
+
+
+/* --- IMAGEN MÓVIL, GIRATORIA Y REBOTADORA --- */
+
+.imagen-contenedor {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    /* Combinamos: Movimiento, Rotación y Color del Borde */
+    animation: 
+        movimiento-fiesta 8s linear infinite, /* Movimiento por pantalla */
+        cambio-color-borde 3s linear infinite alternate; /* Color del Borde */
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* La imagen en sí tiene la animación de rotación y rebote */
+}
+
+.dinamica {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    /* Rotación y Rebote */
+    animation: 
+        rotacion-continua 2s linear infinite,
+        rebote 0.5s infinite alternate; /* Efecto de "rebote" */
+}
+
+/* 3. Animación de Movimiento por la Pantalla (Fiesta) */
+@keyframes movimiento-fiesta {
+    0% { top: 10%; left: 10%; }
+    25% { top: 80%; left: 90%; }
+    50% { top: 30%; left: 5%; }
+    75% { top: 60%; left: 70%; }
+    100% { top: 10%; left: 10%; }
+}
+
+/* 4. Animación de Rotación */
+@keyframes rotacion-continua {
+    to { transform: rotate(360deg); }
+}
+
+/* 5. Animación de Rebote (Aplicada a la imagen para simular temblor) */
+@keyframes rebote {
+    from { transform: rotate(-5deg) scale(1); }
+    to { transform: rotate(5deg) scale(1.05); }
+}
+
+/* 6. Animación de Cambio de Color del Borde */
+@keyframes cambio-color-borde {
+    0% { border: 5px solid #ff007f; box-shadow: 0 0 15px #ff007f; }
+    50% { border: 5px solid #00ff7f; box-shadow: 0 0 15px #00ff7f; }
+    100% { border: 5px solid #007fff; box-shadow: 0 0 15px #007fff; }
+}
